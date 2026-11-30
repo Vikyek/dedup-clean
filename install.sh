@@ -14,7 +14,7 @@ fi
 
 # Install requirements
 if [ -f "${SCRIPT_DIR}/requirements.txt" ]; then
-    python3 -m pip install -r "${SCRIPT_DIR}/requirements.txt" 2>/dev/null || pip install -r "${SCRIPT_DIR}/requirements.txt" || echo "Note: Check Flask installation."
+    python3 -c 'import flask' 2>/dev/null || echo "Note: install the Arch package python-flask."
 fi
 
 mkdir -p "${BIN_DIR}"
@@ -24,7 +24,7 @@ cat <<'LAUNCHER' > "${BIN_DIR}/dedup-clean"
 REAL_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 DIR_PATH="$(dirname "$REAL_DIR")/dedup-clean"
 if [ ! -f "${DIR_PATH}/cli.py" ]; then
-    DIR_PATH="${HOME}/Projects/Thunar-Action/dedup-clean"
+    DIR_PATH="${HOME}/Projects/Thunar-Action-Collection/dedup-clean"
 fi
 if [ -f "${DIR_PATH}/cli.py" ]; then
     python3 "${DIR_PATH}/cli.py" "$@"
@@ -39,7 +39,7 @@ cat <<'LAUNCHER' > "${BIN_DIR}/dedup-clean-gui"
 REAL_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 DIR_PATH="$(dirname "$REAL_DIR")/dedup-clean"
 if [ ! -f "${DIR_PATH}/gui.py" ]; then
-    DIR_PATH="${HOME}/Projects/Thunar-Action/dedup-clean"
+    DIR_PATH="${HOME}/Projects/Thunar-Action-Collection/dedup-clean"
 fi
 if [ -f "${DIR_PATH}/gui.py" ]; then
     python3 "${DIR_PATH}/gui.py" "$@"
@@ -54,7 +54,7 @@ cat <<'LAUNCHER' > "${BIN_DIR}/dedup-clean-web"
 REAL_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 DIR_PATH="$(dirname "$REAL_DIR")/dedup-clean"
 if [ ! -f "${DIR_PATH}/web.py" ]; then
-    DIR_PATH="${HOME}/Projects/Thunar-Action/dedup-clean"
+    DIR_PATH="${HOME}/Projects/Thunar-Action-Collection/dedup-clean"
 fi
 if [ -f "${DIR_PATH}/web.py" ]; then
     python3 "${DIR_PATH}/web.py" "$@"
